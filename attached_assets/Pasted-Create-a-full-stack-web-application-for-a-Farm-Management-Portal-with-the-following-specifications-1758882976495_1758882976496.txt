@@ -1,0 +1,185 @@
+Create a full-stack web application for a *ResiTrace* with the following specifications.
+
+---
+
+## 🧠 OVERVIEW
+
+We are building a prototype of a *ResiTrace* that helps farmers, veterinarians, and cooperative associations manage animal data, antimicrobial use, and prescription tracking.  
+This system should be mobile-friendly, scalable, and serve as the foundation for future modules (AI prescription scanning, AMU tracking, withdrawal alerts, etc.).
+
+---
+
+## ⚙ TECHNOLOGY STACK
+
+*Frontend:*
+- Vite + React
+- TailwindCSS (for responsive UI)
+- React Router DOM (for navigation)
+
+*Backend:*
+- Node.js + Express
+
+*Database:*
+- PostgreSQL (via pg library)
+
+*Prescription Scanning (AI/NLP Integration – Future Module):*
+- Google Cloud Vision API (for OCR)
+- spaCy (for text and entity extraction)
+
+---
+
+## 🧩 CORE FEATURES
+
+### 1. MULTI-USER LOGIN SYSTEM
+There will be 3 user types:
+- *Farmer*
+- *Veterinarian (Vet)*
+- *Cooperative Association*
+
+Each role has a distinct login flow and post-login dashboard.
+
+---
+
+### 👩‍🌾 FARMER LOGIN
+- Login via *mobile number and OTP* (mock OTP validation for now).
+- After successful login, redirect to *Farmer Dashboard*.
+- Dashboard is a placeholder for:
+  - Animal data entry (future feature)
+  - Withdrawal alerts (future)
+  - Prescription scanning module (future – uses Vision API + spaCy)
+
+---
+
+### 🩺 VETERINARIAN LOGIN
+- When the user selects "Vet", show two options:
+  1. *Volunteer Vet (serves for free)*
+  2. *Professional Vet (expects payment)*
+- Both must upload *certification proof* (PDF/JPG, simulated upload for now).
+- After login, redirect to a *Vet Dashboard* page (placeholder).
+
+---
+
+### 🧭 COOPERATIVE ASSOCIATION LOGIN
+- Ask for:
+  - *Region* (dropdown or text input)
+  - *Association Name*
+- After login, redirect to a *Cooperative Dashboard* page (placeholder).
+
+---
+
+## 📊 ANALYTICS ACCESS (COMMON TO ALL USERS)
+- On the login page, include a *floating “📊 Analytics” button*.
+- On click → open a *modal popup* (accessible without login) showing:
+  - *Line/Area Chart:* AMU (Antimicrobial Usage) over time.
+  - *Bar Chart:* Regional comparison of AMU.
+  - *Placeholder Box:* “Interactive India Map – Coming Soon”.
+- Use *Recharts* or *Chart.js* for chart rendering.
+
+---
+
+## 🧱 PROJECT STRUCTURE
+
+Create a clean, modular folder structure:
+
+
+- Frontend built with *Vite + React + TailwindCSS*
+- Backend built with *Node.js + Express*
+- Database: *PostgreSQL*
+
+---
+
+## 🧩 FRONTEND REQUIREMENTS
+
+1. *Landing / Login Page*
+   - Role selection (Farmer / Vet / Cooperative)
+   - Show corresponding login form based on role.
+   - OTP input for farmers (mocked)
+   - File upload input for vets (mocked)
+   - Region + association fields for cooperatives
+   - Floating Analytics button (opens modal)
+
+2. *Dashboards (Placeholder Pages)*
+   - FarmerDashboard.jsx
+   - VetDashboard.jsx
+   - CooperativeDashboard.jsx
+   Each should display:
+   - “Welcome [Role]”
+   - “Logout” button (returns to login page)
+
+3. *Analytics Modal Component*
+   - Use Recharts or Chart.js
+   - Show dummy AMU data over time and by region
+   - Responsive on both mobile and web
+
+---
+
+## ⚙ BACKEND REQUIREMENTS
+
+### Express Server Setup
+- Create endpoints:
+  - POST /api/login → mock authentication (based on role)
+  - POST /api/upload → mock file upload (certification)
+  - GET /api/analytics → return dummy AMU data for charts
+
+### PostgreSQL Integration
+- Setup connection with pg library.
+- Include sample schema:
+
+---
+
+## 🧠 PRESCRIPTION SCANNING MODULE (Future Integration)
+
+Add a placeholder route and folder /ai for upcoming AI features.
+
+*Future Implementation Notes:*
+- Use *Google Cloud Vision API* to extract text from uploaded prescription images.
+- Use *spaCy* to parse extracted text and identify:
+- Drug name
+- Dosage
+- Frequency
+- Route
+- Withdrawal period
+- Auto-fill extracted data into farmer profile via backend API.
+
+For now, only include a placeholder upload form and route (/ai/prescription).
+
+---
+
+## 🪄 GENERAL REQUIREMENTS
+
+- Mobile-first responsive layout using Tailwind.
+- Clear and consistent color scheme (green/red visual indicators for safe/unsafe AMU).
+- React Router for all navigation.
+- Code should be modular and well-commented.
+- All pages should be easily extendable.
+
+---
+
+## 📦 DELIVERABLES
+
+- Working full-stack app with:
+- Login screen for all user types.
+- Dummy OTP and upload validation.
+- Placeholder dashboards for each user.
+- Analytics popup with sample charts.
+- Connected backend (Node + Express) and database (PostgreSQL).
+- Include README instructions on how to:
+1. Install dependencies (npm install for both frontend and backend)
+2. Run the app (npm run dev or npm start)
+3. Connect PostgreSQL
+4. Add environment variables for future integrations (Google API keys, etc.)
+
+---
+
+## 💡 FUTURE EXPANSIONS (Document in comments)
+- Prescription OCR and NLP (Vision API + spaCy)
+- MRL & withdrawal tracking module
+- Farmer scoring system based on compliance
+- Cooperative data integration
+- Vet appointment booking & payment system
+- Admin analytics dashboard
+
+---
+
+*End Goal:*  
+Generate a scalable *Vite + React (frontend)* and *Node.js + Express + PostgreSQL (backend)* boilerplate project for the ResiTrace with mobile-responsive login, analytics popup, and future-ready AI integration hooks.
